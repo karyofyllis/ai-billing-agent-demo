@@ -6,11 +6,12 @@ export function getCustomer(id: string): Customer | null {
 }
 
 export function getInvoices(customerId: string, lastN = 3): Invoice[] {
-  const invoices = invoicesByCustomer[customerId]
+  // hasOwn so ids like "constructor" don't resolve to Object.prototype
+  if (!Object.hasOwn(invoicesByCustomer, customerId) || lastN <= 0) return []
 
-  if (!invoices || lastN <= 0) return []
-
-  const sorted = [...invoices].sort((a, b) => a.month.localeCompare(b.month))
+  const sorted = [...invoicesByCustomer[customerId]].sort((a, b) =>
+    a.month.localeCompare(b.month)
+  )
 
   return sorted.slice(-lastN)
 }

@@ -19,7 +19,7 @@ cp .env.example .env.local   # then set ANTHROPIC_API_KEY
 bun dev
 ```
 
-Open http://localhost:3000. Auth is simulated with a `customerId` cookie (`c1` by default), which you can switch from the header.
+Open http://localhost:3000. Auth is simulated with a `customerId` cookie (`c1` by default), which you can switch from the header. Unknown values fall back to `c1`.
 
 ## Tests and evals
 
@@ -47,6 +47,7 @@ src/
 - **One agent definition.** `getBillingAgentSettings(customerId)` returns the model, instructions, tools and step limit. The route and the evals both use it, so the evals test what ships.
 - **Tools return data, the model explains it.** Tools return raw invoices with line items, and the prompt tells the model to use only that data and never guess amounts.
 - **Tools are scoped to the customer on the server.** They are built per request with the customer id, so the model never sees or sets it.
+- **The chat history is untrusted input.** `/api/chat` validates it against the tool schemas, keeps the last 20 messages, rejects messages over 4,000 characters and system messages from the client, and returns 400 on bad input. Stream errors are logged on the server and the client gets a generic message.
 - **Bounded agent loop.** The agent stops after 5 steps.
 - **Plain functions and mock data.** No database or classes, so the billing service is easy to swap for a real API.
 

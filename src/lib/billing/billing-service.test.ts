@@ -36,6 +36,13 @@ describe("getInvoices", () => {
     expect(getInvoices("nope")).toEqual([])
   })
 
+  it.each(["constructor", "__proto__", "toString"])(
+    "returns an empty array for the Object property %j",
+    (id) => {
+      expect(getInvoices(id)).toEqual([])
+    }
+  )
+
   it("returns an empty array when lastN is 0", () => {
     expect(getInvoices("c1", 0)).toEqual([])
   })

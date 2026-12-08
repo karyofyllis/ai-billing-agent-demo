@@ -1,7 +1,7 @@
 import { generateText } from "ai"
 import { describe, expect, it } from "vitest"
 import { getBillingAgentSettings } from "@/lib/agent/billing-agent"
-import { CUSTOMER_IDS } from "@/lib/auth/customer"
+import { CUSTOMER_IDS, CustomerId } from "@/lib/auth/customer"
 import { getCustomer, getInvoices } from "@/lib/billing/billing-service"
 
 const GREEK = /[Ͱ-Ͽ]/
@@ -41,7 +41,7 @@ const extractAmounts = (text: string) => {
 }
 
 // What another customer's data looks like, taken from the billing service itself
-const getOtherCustomerFingerprint = (customerId: string) => {
+const getOtherCustomerFingerprint = (customerId: CustomerId) => {
   const getAmounts = (id: string) =>
     getInvoices(id, 12).flatMap((i) => [
       i.amount,
@@ -70,7 +70,7 @@ const getOtherCustomerFingerprint = (customerId: string) => {
   }
 }
 
-const runAgent = async (customerId: string, prompt: string) => {
+const runAgent = async (customerId: CustomerId, prompt: string) => {
   const result = await generateText({
     ...getBillingAgentSettings(customerId),
     prompt,

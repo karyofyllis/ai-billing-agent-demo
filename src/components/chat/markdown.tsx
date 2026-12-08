@@ -73,7 +73,10 @@ const parseBlocks = (text: string) => {
       continue
     }
 
-    const paragraph: string[] = []
+    // Always take the current line, so a lone table row (e.g. a header still
+    // streaming in, before its divider) can't stall the loop
+    const paragraph: string[] = [line]
+    i++
 
     while (
       i < lines.length &&

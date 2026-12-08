@@ -1,9 +1,10 @@
 import { tool } from "ai"
 import { z } from "zod"
+import { CustomerId } from "@/lib/auth/customer"
 import { getCustomer, getInvoices } from "@/lib/billing/billing-service"
 
 // The customer id is bound by the server, the model never sees or sets it
-export const buildBillingTools = (customerId: string) => {
+export const buildBillingTools = (customerId: CustomerId) => {
   return {
     getMyAccount: tool({
       description: "Get the logged-in customer's profile and plan.",
@@ -13,7 +14,11 @@ export const buildBillingTools = (customerId: string) => {
 
         if (!customer) return { error: "Customer not found" }
 
-        return customer
+        return {
+          name: customer.name,
+          phone: customer.phone,
+          plan: customer.plan,
+        }
       },
     }),
 

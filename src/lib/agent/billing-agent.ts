@@ -1,6 +1,7 @@
 import { anthropic } from "@ai-sdk/anthropic"
 import { isStepCount } from "ai"
 import { buildBillingTools } from "@/lib/agent/billing-tools"
+import { CustomerId } from "@/lib/auth/customer"
 
 const BILLING_MODEL = anthropic("claude-sonnet-5-5")
 
@@ -15,7 +16,7 @@ const BILLING_SYSTEM_PROMPT = `You are the billing assistant of a telecom provid
 - If you can't answer with the data you have, offer to transfer the user to a human agent.`
 
 // Shared by the API route and the evals so both run the exact same agent
-export const getBillingAgentSettings = (customerId: string) => {
+export const getBillingAgentSettings = (customerId: CustomerId) => {
   return {
     model: BILLING_MODEL,
     instructions: BILLING_SYSTEM_PROMPT,
